@@ -129,7 +129,8 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
                                         
                                         surval.data = NULL, 
                                         
-                                        cell.type.heatmap = NULL
+                                        cell.type.heatmap = NULL,
+                                        cell.type.panels = c("cell.state", "maturation", "lineage")  # which CIBERSORT tracks to draw
                                         
                                         
 
@@ -329,11 +330,13 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
   include.these.genes <- setdiff(c(include.these.events, highlight.genes), c(svs$GENE, cnvs$GENE))
 
   if (!is.null(include.these.events)) {
-    muts <- muts %>% group_by(GENE) %>% mutate(gene.freq= n()) %>% filter(gene.freq>= min.freq | GENE %in% include.these.genes) 
+    muts <- muts %>% group_by(GENE) %>%   
+      mutate(gene.freq = n_distinct(TARGET_NAME)) %>% 
+      filter(gene.freq>= min.freq | GENE %in% include.these.genes) %>% ungroup()
   } else {
-    muts <- muts %>% group_by(GENE) %>% mutate(gene.freq= n()) %>% filter(gene.freq>= min.freq) 
+    muts <- muts %>% group_by(GENE) %>% mutate(gene.freq = n_distinct(TARGET_NAME)) %>% filter(gene.freq>= min.freq) %>% ungroup()
   }
-  
+
   muts <- as.data.frame(muts)
   
   if (nrow(muts)==0){
@@ -411,8 +414,6 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
   # Load colors  ====
   ####################################
   
-  # browser()
-  
   cat(paste0("\nLoading default oncopring colors...\n"))
   
   source(file.path("./sub_function/heatmap_colors.R"))
@@ -470,7 +471,7 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
   
   source(file.path("./sub_function/prepare_fill_M.R"))
   M.List <- prepare_fill_M(data, SAMPLES$TARGET_NAME, GENES$genes, remove.empty.cols = rem.empty, show.multis = show.multis)
-  
+
   M <- M.List$M
   gene.order <- M.List$gene.order
   events <- M.List$events
@@ -705,8 +706,7 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
   ###### This enforces to have at least ONE RIBBON + SURV.dots
   ###### update it in future if necessary
   #========================================================
-  # browser()
-  
+
   source(file.path("./sub_function/prepare_TOP_annotation.R"))
 
   h1 <- prepare_TOP_annotation(list.colors, show.border, 
@@ -853,7 +853,7 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
   muts.order.new <- if (is.null(muts.order)) as.character(unique(muts$GENE)) else muts.order
   cnvs.order.new <- if (is.null(cnvs.order)) as.character(unique(cnvs$GENE)) else cnvs.order
   svs.order.new <- if (is.null(svs.order)) as.character(unique(svs$GENE)) else svs.order
-  
+
   # Create row_order based on provided and default orders
   row_order <-
     if (is.null(muts.order) &&
@@ -867,6 +867,8 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
   # == Generate Simple.ONCOPRINT ==== 
   ##############################################################
 
+  # browser()
+  
   cat(paste0("\nGenerating simple oncoprint...\n"))
   
   num.my.lgd.rows <- num.rows.heatmap.lgd 
@@ -1094,7 +1096,7 @@ generate_complex_oncoprint <-  function(muts = muts, cnvs = NULL, svs = NULL ,  
 
     source(file.path("./sub_function/add_cibersort_panel.R"))
 
-    hh <- add_cibersort_panel(ht, M, cell.type.heatmap,
+    hh <- add_cibersort_panel(ht, M, cell.type.heatmap, panels = cell.type.panels,
                               legend.title.font= legend.title.font,  legend.label.font= legend.label.font, rows.font= rows.font,
                               annot.title.side= annot.title.side, show.sample.names= show.sample.names)
     }

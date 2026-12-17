@@ -130,7 +130,7 @@ prepare_BOTTOM_annotation <- function(df, ## lookup table
       ## Single HeatmapAnnotation call
       #####################################################################
 
-      show.banner.legends <- as.logical(show.annot.legend)
+      show.banner.legends <- rep_len(as.logical(show.annot.legend), length(banner.name))
       
       if ((show.individuals) & (!show.individuals.legend)){
         ix = which(banner.name=="Patient.ID")
@@ -142,8 +142,8 @@ prepare_BOTTOM_annotation <- function(df, ## lookup table
         show.banner.legends[ix] = FALSE
       }
 
-      if ("Final_subtype" %in% banner.name & ("WGS_subtype" %in% banner.name | "RNA_subtype" %in% banner.name)){  ## do not show 2 rho legends
-        ix = which(banner.name %in% c("RNA_subtype", "WGS_subtype"))
+      if ("Final_subtype" %in% banner.name & any(c("WGS_subtype", "DNA_subtype", "RNA_subtype") %in% banner.name)){  ## subtype banners share the Final_subtype legend
+        ix = which(banner.name %in% c("RNA_subtype", "WGS_subtype", "DNA_subtype"))
         show.banner.legends[ix] = FALSE
       }
       

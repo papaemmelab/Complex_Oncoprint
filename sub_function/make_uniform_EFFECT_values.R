@@ -28,13 +28,17 @@ make_uniform_EFFECT_values <-  function(data){
     "dup" = "^duplications$|^duplication$|^dup$",
     "fusion" = "^fusion$|^fus$",
     "trans" = "^translocation$|^trans$|^tra$",
-    "other_svs" = "^other_svs$",
+    "other_svs" = "^other$",
+    "other_cnvs" = "^other$",
+    "other" = "^other$",
     "unavailable" = "^n/e$|^inconclusive$|^n_e$|^n_a$|^unavailable$|^unavail$",
     "complex_karyotype" = "^complex_karyotype$",
     "normal" = "^normal_karyotype$|^normal$",
-    "iso" = "^isochromosome$|^iso$|^iso$|^iso-chr$|^iso-amp$|^iso-del$"
+    "iso" = "^isochromosome$|^iso$|^iso$|^iso-chr$|^iso-amp$|^iso-del$",
+    "not available" = "^not available$"
   )
 
+  
   ### FUTURE CORRECTION : Non-stop mutation must have a sep cat
   
   for (uniform_label in names(effect_map)) {

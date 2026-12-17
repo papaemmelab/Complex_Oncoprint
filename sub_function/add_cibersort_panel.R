@@ -1,4 +1,6 @@
-add_cibersort_panel <- function(ht, M, added.heatmap, legend.title.font= 10, legend.label.font= 10, rows.font= 10, annot.title.side= "top", show.sample.names= FALSE){
+# panels: which CIBERSORT tracks to append below the oncoprint, any of
+#   "cell.state" (T/NK/B/Mast/Myeloid z-scores), "maturation" (B-cell maturation index), "lineage" (lineage bias index)
+add_cibersort_panel <- function(ht, M, added.heatmap, panels = c("cell.state", "maturation", "lineage"), legend.title.font= 10, legend.label.font= 10, rows.font= 10, annot.title.side= "top", show.sample.names= FALSE){
   
   # browser()
   
@@ -36,7 +38,11 @@ add_cibersort_panel <- function(ht, M, added.heatmap, legend.title.font= 10, leg
                                                  cols.fs= 10, 
                                                  show.sample.names = show.sample.names )
   
-  hh <- ht %v%  cibersort.heatmaps$heat.1 %v% cibersort.heatmaps$heat.2 %v% cibersort.heatmaps$heat.3 #cibersort.heatmaps$heat.1 %v%
+  panel.map <- c(cell.state = "heat.1", maturation = "heat.2", lineage = "heat.3")
+  panels    <- match.arg(panels, names(panel.map), several.ok = TRUE)
+
+  hh <- ht
+  for (pn in panels) hh <- hh %v% cibersort.heatmaps[[panel.map[[pn]]]]
   
   return(hh)
 }

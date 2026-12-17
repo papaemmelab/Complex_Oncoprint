@@ -66,8 +66,8 @@ heatmap_colors <-  function() {
   mut.colors <-  list( "biallelic"= DM[1],
                        "Biallelic"= DM[1],
                        
-                       "complex_change_in_transcript"= "#CC79A7CC", #HK1[2], # nice color dark orange,MN[3],
-                       "complex"=  "#CC79A7CC",
+                       "complex_change_in_transcript"= HK1[4], #"#FF7400FF", #D95F02", ##CC79A7CC", #HK1[2], # nice color dark orange,MN[3],
+                       "complex"=  HK1[4], #"#FF7400FF", #"#D95F02", #"#CC79A7CC",
                        
                        "missense" = HK1[6], #MN[2],
                        "non_synonymous_codon" = HK1[6], # older/synonymous annotation term for missense_variant
@@ -86,7 +86,7 @@ heatmap_colors <-  function() {
                        
                        "frameshift"= DM[2],
                        "frameshift_variant"= DM[2],
-                       "truncating" = ZIS[5], #HK1[7], #"#B2182BCC", #RD[2], #DM[1],
+                       "truncating" = HK1[7], # ZIS[5] << for DX section ######HK1[7], #"#B2182BCC", #RD[2], #DM[1],
                        
                        "frameshift_indel" = DM[2],
                        
@@ -132,7 +132,12 @@ heatmap_colors <-  function() {
                        "iso"= "blue", # CAS2[10],
                        "ISO" = "blue", # CAS2[10],
                        
-                       "other"= FH[7]
+                       "ITD" = CAS2[6],
+                       
+                       "other"= FH[7],
+                       "other_cnvs"= "#c51b8a",
+                       "other_svs"= "#c51b8a"
+                       
   )
   
   # browser()
@@ -151,7 +156,7 @@ heatmap_colors <-  function() {
   # mut.colors[!tolower(names(mut.colors)) %in% specific_names] <- add.alpha(mut.colors[!(tolower(names(mut.colors)) %in% specific_names)], 0.8)
   
   # specific_names <- c("gain", "loss", "cnloh","loh","biallelic","complex","truncating")
-  specific_names <- c("biallelic","complex","INV","multi_hit","splicing") # Halv poster
+  specific_names <- c("biallelic","INV","multi_hit","splicing","truncating","ITD") # Halv poster
   
   # browser()
   # only mut these (MPN)
@@ -308,7 +313,9 @@ heatmap_colors <-  function() {
   ############################### 
   
   GENDER <- list("MALE"= RD[9], 
+                 "Male"= RD[9], 
                  "FEMALE"= MN[9], 
+                 "Female"= MN[9], 
                  "UNKNOWN"= DM[6],
                  "NA"= DM[6]
   )

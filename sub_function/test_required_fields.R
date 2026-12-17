@@ -60,6 +60,10 @@ test_required_fields  <- function(muts= muts, cnvs= NULL, svs= NULL, annot.title
                       "frameshift_insertion",
                       
                       "other_snvs", # noush added 
+                      "other_cnvs", # noush added 
+                      "other_svs", # noush added 
+                      
+                      "other",
                       
                       # == Noush Added for CNVs and SVs
                       
@@ -101,7 +105,8 @@ test_required_fields  <- function(muts= muts, cnvs= NULL, svs= NULL, annot.title
                       "multi_hit_mut_cnv",
                       "multi_muts",
                       "iso",
-                      "ISO"
+                      "ISO",
+                      "biallelic"
   )
                       
   # stop_lost, splice_site_variant, stop_retained_variant, initiator_codon_change can be from both indels or subs in VEP
@@ -117,6 +122,7 @@ test_required_fields  <- function(muts= muts, cnvs= NULL, svs= NULL, annot.title
   #=================================================
   # == check field of MUTs and Mutations.VT ----
   #=================================================
+  
   colnames(muts) <- toupper(colnames(muts))
   
   if ("EFFECT" %in% toupper(colnames(muts))){
